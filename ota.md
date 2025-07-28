@@ -1,0 +1,57 @@
+# Component: ota
+# Source: /cygdrive/c/cygwin64/home/rhendel/git/PumpHouseBoss/common/ota.yaml
+# Generated: Sun, Jul 27, 2025 11:33:46 PM
+
+# ------------------------------------------------------------------------------
+#  File:         ota.yaml
+#  File Type:    ESPHome YAML Include
+#  Purpose:      Common ESPHome Over-The-Air programming subsystem configuration
+#  Version:      0.7.0
+#  Date:         2025-07-24
+#  Author:       GitHub Copilot <your-email>
+#
+#  Description:  OTA update configuration for ESPHome nodes.
+#
+#  License:      GNU General Public License v3.0
+#                SPDX-License-Identifier: GPL-3.0-or-later
+#  Copyright:    (c) 2025 Roland Tembo Hendel
+#                This program is free software: you can redistribute it and/or
+#                modify it under the terms of the GNU General Public License.
+# ------------------------------------------------------------------------------
+
+# ------------------------------------------------------------------------------
+#  YAML linter configuration
+#   - Disables quoted-strings rule for improved readability
+# ------------------------------------------------------------------------------
+# yamllint disable rule:quoted-strings
+
+
+ota:
+# ------------------------------------------------------------------------------
+#  Enables OTA firmware upload over Wi-Fi
+#   - Password is loaded from the secrets file for security
+#   - Platform can be set (default: esphome)
+#   - Logs a message on OTA completion
+#   - Parameters:
+#       password: OTA password (from secrets file)
+#       platform: OTA platform (default: esphome)
+#       on_end: Actions to perform on OTA completion
+# ------------------------------------------------------------------------------
+  password: !secret ota_password  # password Load OTA password from secrets file
+  platform: esphome               # platform OTA platform (default: esphome)
+
+  #  brief Log message on OTA completion
+  #  details Logs a message to indicate OTA update finished
+  on_end:
+    then:
+      - logger.log: OTA update finished
+
+# ------------------------------------------------------------------------------
+#  Safe Mode logging handler
+#   - Triggered when device boots into recovery mode
+#   - Logs a message to indicate safe mode boot
+# ------------------------------------------------------------------------------
+safe_mode:
+  on_safe_mode:
+    then:
+      - logger.log: Booted into safe mode

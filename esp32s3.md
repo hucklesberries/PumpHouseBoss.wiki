@@ -1,0 +1,113 @@
+# Component: esp32s3
+# Source: /cygdrive/c/cygwin64/home/rhendel/git/PumpHouseBoss/common/esp32s3.yaml
+# Generated: Sun, Jul 27, 2025 11:33:46 PM
+
+# ------------------------------------------------------------------------------
+#  File:         esp32s3.yaml
+#  File Type:    ESPHome YAML Include
+#  Purpose:      ESP32-S3 board and framework configuration
+#  Version:      0.7.0
+#  Date:         2025-07-24
+#  Author:       Roland Tembo Hendel <rhendel@nexuslogic.com>
+#
+#  Description:  Modular include for ESPHome projects targeting ESP32-S3.
+#
+#  License:      GNU General Public License v3.0
+#                SPDX-License-Identifier: GPL-3.0-or-later
+#  Copyright:    (c) 2025 Roland Tembo Hendel
+#                This program is free software: you can redistribute it and/or
+#                modify it under the terms of the GNU General Public License.
+# ------------------------------------------------------------------------------
+
+# ------------------------------------------------------------------------------
+#  YAML linter configuration
+#   - Disables quoted-strings rule for improved readability
+# ------------------------------------------------------------------------------
+# yamllint disable rule:quoted-strings
+
+
+# ------------------------------------------------------------------------------
+#  ESP32-S3 (QFN44) Dev Module Standard Pinout Map (Vertical, Top View)
+# ------------------------------------------------------------------------------
+#
+#                                      ┌──────────────────┐
+#                        3.3V     VCC ─┤ 01 ┌────────┐ 44 ├── GND
+#                        3.3V     VCC ─┤ 02 │        │ 43 ├── GPIO43  U0TXD     LED_TX
+#                                 RST ─┤ 03 │        │ 42 ├── GPIO44  U0RXD     LED_RX
+#    T04  ADC1_CH3   CAM_SIOD  GPIO04 ─┤ 04 │        │ 41 ├── GPIO01, ADC1_CH0            T01
+#    T05  ADC1_CH4   CAM_SIOC  GPIO05 ─┤ 05 └────────┘ 40 ├── GPIO02  ADC1_CH1  LED_ON    T02
+#    T06  ADC1_CH5  CAM_VSYNC  GPIO06 ─┤ 06            39 ├── GPIO42            MTMS
+#    T07  ADC1_CH6   CAM_HREF  GPIO07 ─┤ 07            38 ├── GPIO41            MTD1
+#  U0RTS  ADC2_CH4   CAM_XCLK  GPIO15 ─┤ 08            37 ├── GPIO40  SD_DATA   MTDO
+#  U0CTS  ADC2_CH5     CAM_Y9  GPIO16 ─┤ 09            36 ├── GPIO39  SD_CLK    MTCK
+#  U1TXD  ADC2_CH6     CAM_Y8  GPIO17 ─┤ 10            35 ├── GPIO38  SD_CMD
+#  U1RXD  ADC2_CH7     CAM_Y7  GPIO18 ─┤ 11  ESP32-S3  34 ├── GPIO37  PSRAM
+#    T08  ADC1_CH7     CAM_Y4  GPIO08 ─┤ 12            33 ├── GPIO36  PSRAM
+#    T03  ADC1_CH2    JTAG_EN  GPIO03 ─┤ 13            32 ├── GPIO35  PSRAM
+#                         LOG  GPIO46 ─┤ 14            31 ├── GPIO00  BOOT
+#    T09  ADC1_CH8     CAM_Y3  GPIO09 ─┤ 15            30 ├── GPIO45  VSPI
+#    T10  ADC1_CH9     CAM_Y5  GPIO10 ─┤ 16            29 ├── GPIO48  WS2812
+#    T11  ADC2_CH0     CAM_Y2  GPIO11 ─┤ 17            28 ├── GPIO47
+#    T12  ADC2_CH1     CAM_Y6  GPIO12 ─┤ 18            27 ├── GPIO21
+#    T13  ADC2_CH2   CAM_PCLK  GPIO13 ─┤ 19            26 ├── GPIO20  USB_D-    ADC2_CH9  U1CTS
+#    T14  ADC2_CH3             GPIO14 ─┤ 20            25 ├── GPIO19  USB_D+    ADC2_CH8  U1RTS
+#                          5V     VIN ─┤ 21            24 ├── GND
+#                                 GND ─┤ 22            23 ├── GND
+#                                      └───┐USB┌─┐USB┌────┘
+#                                          └───┘ └───┘
+#
+#  Notes:
+#    - pin numbers (1-44) match QFN44 package, not module/dev board
+#    - GPIO6-11 are typically used for SPI flash and not available for user IO
+#    - GPIO46 is input only
+#    - GPIO00, GPIO45, GPIO46 are strapping pins
+#      - these pins should not be pulled high or low at boot/reset
+#      - use with caution; avoid using as output or with pull-downs
+#    - GPIO1, GPIO3 are default UART0 pins (console)
+#      - can be repurposed if not used for serial
+#    - GPIO19, GPIO20, GPIO21 are USB D+/D- and related pins;
+#      - using them for other purposes can interfere with USB functionality
+#    - not all pins are available on all modules; check your board's datasheet
+#    - see ESP32-S3 datasheet for alternate functions and capabilities
+#
+# ------------------------------------------------------------------------------
+
+
+# ------------------------------------------------------------------------------
+#  Target ESP32-S3 board and Arduino framework declaration
+#   - board: Target ESP32-S3 DevKitC-1 (8MB flash, no PSRAM)
+#   - framework: Arduino core for ESP32-S3
+#   - Parameters:
+#       board: Target board (e.g., esp32-s3-devkitc-1)
+#       framework.type: Framework type (e.g., arduino)
+# ------------------------------------------------------------------------------
+esp32:
+  board: esp32-s3-devkitc-1       # board Target board: DevKitC-1 (8MB flash, no PSRAM)
+  framework:
+    type: arduino                 # framework.type Arduino core for ESP32-S3
+
+# ------------------------------------------------------------------------------
+#  SPI bus configuration
+#   - Configures SPI bus for communication
+#   - Assigns clock and MOSI pins
+#   - Parameters:
+#       clk_pin: Clock pin for SPI
+#       mosi_pin: MOSI data pin
+# ------------------------------------------------------------------------------
+spi:
+  clk_pin: GPIO10              # clk_pin Clock pin for SPI
+  mosi_pin: GPIO11             # param mosi_pin MOSI data pin
+
+# ------------------------------------------------------------------------------
+#  Display Interface Configuration
+#   - Configures GPIO pins for display communication
+#   - Assigns Chip Select, Data/Command, and Reset pins
+#   - Parameters:
+#       display_cs: pin Chip Select pin
+#       display_dc: pin Data/Command pin
+#       display_reset: pin Reset pin
+# ------------------------------------------------------------------------------
+substitutions:
+  display_cs_pin:    "GPIO09"       # cs_pin Chip select pin
+  display_dc_pin:    "GPIO08"       # dc_pin Data/command pin
+  display_reset_pin: "GPIO12"       # reset_pin Reset line

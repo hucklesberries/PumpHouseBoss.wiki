@@ -1,0 +1,44 @@
+# Component: web_server
+# Source: /cygdrive/c/cygwin64/home/rhendel/git/PumpHouseBoss/common/web_server.yaml
+# Generated: Sun, Jul 27, 2025 11:33:46 PM
+
+# ------------------------------------------------------------------------------
+#  File:         web_server.yaml
+#  File Type:    ESPHome YAML Include
+#  Purpose:      Common ESPHome Web Server subsystem configuration
+#  Version:      0.7.0
+#  Date:         2025-07-24
+#  Author:       Roland Tembo Hendel <rhendel@nexuslogic.com>
+#
+#  Description:  Web server configuration for ESPHome nodes.
+#
+#  License:      GNU General Public License v3.0
+#                SPDX-License-Identifier: GPL-3.0-or-later
+#  Copyright:    (c) 2025 Roland Tembo Hendel
+#                This program is free software: you can redistribute it and/or
+#                modify it under the terms of the GNU General Public License.
+# ------------------------------------------------------------------------------
+
+# ------------------------------------------------------------------------------
+#  YAML linter configuration
+#   - Disables quoted-strings rule for improved readability
+# ------------------------------------------------------------------------------
+# yamllint disable rule:quoted-strings
+
+
+# ------------------------------------------------------------------------------
+#  ESPHome embedded web server configuration
+#   - Enables the built-in web server for device diagnostics and control
+#   - Provides HTTP authentication using secrets for security
+#   - Accessible via browser on the configured port
+#   - Parameters:
+#       port: HTTP port for web access
+#       auth.username: Web interface username
+#       auth.password: Web interface password
+# ------------------------------------------------------------------------------
+web_server:
+  port: 80                           # port HTTP port for web access
+  auth:
+    username: !secret web_user       # username Web interface username
+    password: !secret web_password   # password Web interface password
+

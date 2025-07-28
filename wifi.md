@@ -1,0 +1,62 @@
+# Component: wifi
+# Source: /cygdrive/c/cygwin64/home/rhendel/git/PumpHouseBoss/common/wifi.yaml
+# Generated: Sun, Jul 27, 2025 11:33:46 PM
+
+# ------------------------------------------------------------------------------
+#  File:         wifi.yaml
+#  File Type:    ESPHome YAML Include
+#  Purpose:      Common ESPHome WiFi subsystem configuration
+#  Version:      0.7.0
+#  Date:         2025-07-24
+#  Author:       Roland Tembo Hendel <rhendel@nexuslogic.com>
+#
+#  Description:  WiFi configuration for ESPHome nodes.
+#
+#  License:      GNU General Public License v3.0
+#                SPDX-License-Identifier: GPL-3.0-or-later
+#  Copyright:    (c) 2025 Roland Tembo Hendel
+#                This program is free software: you can redistribute it and/or
+#                modify it under the terms of the GNU General Public License.
+# ------------------------------------------------------------------------------
+
+# ------------------------------------------------------------------------------
+#  YAML linter configuration
+#   - Disables quoted-strings rule for improved readability
+# ------------------------------------------------------------------------------
+# yamllint disable rule:quoted-strings
+
+
+# ------------------------------------------------------------------------------
+#  Wi-Fi client and fallback AP configuration
+#   - Configures Wi-Fi client for normal operation
+#   - Enables fallback Access Point (AP) if Wi-Fi connection fails
+#   - Uses secrets.yaml for all sensitive credentials
+#   - Supports power management and connection reliability options
+#   - Parameters:
+#       ssid: Wi-Fi SSID (from secrets.yaml)
+#       password: Wi-Fi password (from secrets.yaml)
+#       power_save_mode: Wi-Fi power save mode
+#       fast_connect: Whether to wait for DHCP before continuing
+#       output_power: Transmit power in dBm
+#       reboot_timeout: Reboot if connection not established
+#     ap:
+#       ssid: Fallback AP SSID
+#       password: Fallback AP password (from secrets.yaml)
+# ------------------------------------------------------------------------------
+wifi:
+  ssid: !secret wifi_ssid                # ssid Wi-Fi SSID (from secrets.yaml)
+  password: !secret wifi_password        # password Wi-Fi password (from secrets.yaml)
+  power_save_mode: none                  # power_save_mode Disable Wi-Fi power save
+  fast_connect: false                    # fast_connect Wait for DHCP before continuing
+  output_power: 20.0                     # output_power Transmit power in dBm
+  reboot_timeout: 30s                    # reboot_timeout Reboot if connection not established
+
+  # --------------------------------------------------------------------------
+  #  Fallback Access Point when Wi-Fi fails
+  #   - Provides a backup AP for device recovery if client connection fails
+  #   - AP SSID is auto-generated using node_name
+  #   - Password is stored in secrets.yaml
+  # --------------------------------------------------------------------------
+  ap:
+    ssid: "${node_name} Fallback"        # ssid Auto-generated AP name using node_name
+    password: !secret fallback_password  # password Separate fallback password from secrets.yaml
