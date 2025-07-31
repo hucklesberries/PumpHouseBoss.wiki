@@ -1,7 +1,7 @@
 
 # Firmware & Configuration
 
-**See also:** [README.md](../../README.md) | [Wiki Home](Home.md) | [Overview](Overview.md) | [Getting Started](Getting-Started.md) | [Hardware Overview](Hardware-Overview.md) | [Usage & Troubleshooting](Usage-and-Troubleshooting.md) | [Developer Guide](Developer-Guide.md) | [FAQ](FAQ.md) | [Contact & Support](Contact-and-Support.md)
+**See also:** [README.md](README.md) | [Wiki Home](Home.md) | [Overview](Overview.md) | [Getting Started](Getting-Started.md) | [Hardware Overview](Hardware-Overview.md) | [Usage & Troubleshooting](Usage-and-Troubleshooting.md) | [Developer Guide](Developer-Guide.md) | [FAQ](FAQ.md) | [Contact & Support](Contact-and-Support.md)
 
 This section covers YAML configuration, secrets management, and the build/upload process.
 
@@ -18,4 +18,4 @@ This section covers YAML configuration, secrets management, and the build/upload
 - See [Getting Started](Getting-Started.md) for setup
 
 ---
-For advanced configuration, see [CONTRIBUTING.md](../../CONTRIBUTING.md).
+For advanced configuration, see [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,7 +1,7 @@
 
 # FAQ
 
-**See also:** [README.md](../../README.md) | [Wiki Home](Home.md) | [Overview](Overview.md) | [Getting Started](Getting-Started.md) | [Hardware Overview](Hardware-Overview.md) | [Firmware & Configuration](Firmware-and-Configuration.md) | [Usage & Troubleshooting](Usage-and-Troubleshooting.md) | [Developer Guide](Developer-Guide.md) | [Contact & Support](Contact-and-Support.md)
+**See also:** [README.md](README.md) | [Wiki Home](Home.md) | [Overview](Overview.md) | [Getting Started](Getting-Started.md) | [Hardware Overview](Hardware-Overview.md) | [Firmware & Configuration](Firmware-and-Configuration.md) | [Usage & Troubleshooting](Usage-and-Troubleshooting.md) | [Developer Guide](Developer-Guide.md) | [Contact & Support](Contact-and-Support.md)
 
 ## Q: Build fails due to missing secrets or configuration files.
 A: Ensure you have copied and edited the secrets and configuration templates as described in the README.

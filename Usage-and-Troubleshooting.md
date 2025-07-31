@@ -1,7 +1,7 @@
 
 # Usage & Troubleshooting
 
-**See also:** [README.md](../../README.md) | [Wiki Home](Home.md) | [Overview](Overview.md) | [Getting Started](Getting-Started.md) | [Hardware Overview](Hardware-Overview.md) | [Firmware & Configuration](Firmware-and-Configuration.md) | [Developer Guide](Developer-Guide.md) | [FAQ](FAQ.md) | [Contact & Support](Contact-and-Support.md)
+**See also:** [README.md](README.md) | [Wiki Home](Home.md) | [Overview](Overview.md) | [Getting Started](Getting-Started.md) | [Hardware Overview](Hardware-Overview.md) | [Firmware & Configuration](Firmware-and-Configuration.md) | [Developer Guide](Developer-Guide.md) | [FAQ](FAQ.md) | [Contact & Support](Contact-and-Support.md)
 
 This section provides guidance on using PumpHouseBoss and resolving common issues.
 
