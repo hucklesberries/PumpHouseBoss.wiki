@@ -1,7 +1,7 @@
 
 # PumpHouseBoss Wiki Home
 
-**See also:** [README.md](README.md) | [Overview](Overview.md) | [Getting Started](Getting-Started.md) | [Hardware Overview](Hardware-Overview.md) | [Firmware & Configuration](Firmware-and-Configuration.md) | [Usage & Troubleshooting](Usage-and-Troubleshooting.md) | [Developer Guide](Developer-Guide.md) | [FAQ](FAQ.md) | [Contact & Support](Contact-and-Support.md)
+**See also:** [README](https://github.com/hucklesberries/PumpHouseBoss/) | [License](https://github.com/hucklesberries/PumpHouseBoss/main/LICENSE.md)
 
 Welcome to the PumpHouseBoss project wiki!
 
