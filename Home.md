@@ -1,7 +1,7 @@
 
 # PumpHouseBoss Wiki Home
 
-**See also:** [README](../blob/main/README.md/) | [License](../blob/main/LICENSE.md)
+**See also:** [README](https://github.com/hucklesberries/PumpHouseBoss/blob/main/README.md/) | [License](https://github.com/hucklesberries/PumpHouseBoss/blob/main/LICENSE)
 
 Welcome to the PumpHouseBoss project wiki!
 
